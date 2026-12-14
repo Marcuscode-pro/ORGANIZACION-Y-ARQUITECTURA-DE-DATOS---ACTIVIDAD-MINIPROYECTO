@@ -1,50 +1,58 @@
-# Control de producción de una fábrica
+<div align="center">
 
-**Asignatura:** UCOM250 - Organización y Arquitectura de Datos  
-**Integrantes:** MARCOS LOPEZ 
-**Año:** 2026  
-**Fecha:** 19/11/2026
+# Control de producción de una fábrica (MIPS)
 
----
+Materia: Organización y Arquitectura de Datos | Periodo: 2026-2 | Estado: Completado
 
-## Descripción
+![Periodo](https://img.shields.io/badge/Periodo-2026--2-blue?style=flat-square) ![Estado](https://img.shields.io/badge/Estado-Completado-2ea44f?style=flat-square) ![Commits](https://img.shields.io/github/commit-activity/t/Marcuscode-pro/ORGANIZACION-Y-ARQUITECTURA-DE-DATOS---ACTIVIDAD-MINIPROYECTO?style=flat-square&label=Commits)
 
-### Escenario
-
-Una fábrica de componentes electrónicos requiere un programa que procese información de su producción diaria. El sistema registra inicialmente 24 unidades fabricadas y 40 unidades correspondientes a un segundo registro de producción. A partir de estos datos, se realizan operaciones de suma y resta para obtener valores intermedios relacionados con cantidades acumuladas y diferencias de producción. Algunas instrucciones utilizan resultados generados anteriormente, mientras otras modifican registros que ya han sido consultados.
-
-Después de realizar las operaciones, el sistema verifica el resultado de una suma para establecer el estado del procesamiento. Si el valor calculado es distinto de cero, se almacena el código 303, que identifica un proceso de producción registrado; si el resultado es cero, se almacena cero. El programa utiliza una posición específica de memoria para conservar este estado y permitir su posterior consulta.
+</div>
 
 ---
-## Objetivo
 
-Implementar en ensamblador MIPS un programa que procese dos registros diarios de producción (24 y 40 unidades) mediante operaciones de suma y resta, evalúe el resultado final en `$t0` y almacene en memoria el código de estado `303` (si es distinto de cero) o `0` (si es cero) en la variable `estado`.
+## Capturas / Demo
 
----
-## Uso
+<p align="center">
+  <img src="docs/screenshots/main.png" alt="Vista principal" width="750">
+</p>
 
-1. Abrir `proyecto03.s` en el simulador **mipsy web** con el botón **Load**.
-2. Presionar **Run**.
-3. Verificar el resultado:
-   - En `used registers`, `$t1` debe tener el valor `303`.
-   - En la pestaña `data`, la dirección `0x10010030` (variable `estado`) debe mostrar `2f 01 00 00`, que es `303` en hexadecimal.
----
-## Ejemplo de ejecución
+> Ejecución en el simulador [mipsy web](https://cgi.cse.unsw.edu.au/~cs1521/mipsy/).
 
-Al ejecutar `proyecto03.s` con `produccion = 24` (`0x10010000`) y `registro = 40` (`0x10010018`):
+## Funcionalidad
 
-- **Registros principales al finalizar:** `$t0 = 96`, `$t1 = 303`, `$t2 = 10`, `$t3 = 48`, `$t4 = 24`, `$t5 = 72`, `$t6 = 38`, `$t7 = 72`, `$t8 = 24`, `$t9 = 40`, `$v0 = 10`.
-- **Memoria de datos (`0x10010030`):** `2f 01 00 00` (`0x0000012F` = `303` en decimal).
-- **Salida del simulador:** `Program exited with exit status 0`.
----
-### Referencias utilizadas
+- [x] **Avance 1:** reporte con el programa base de suma y resta de los registros de producción [Commit](https://github.com/Marcuscode-pro/ORGANIZACION-Y-ARQUITECTURA-DE-DATOS---ACTIVIDAD-MINIPROYECTO/commit/0c7302a)
+- [x] **Avance 2:** reporte con la evaluación del resultado y el código de estado 303 en memoria [Commit](https://github.com/Marcuscode-pro/ORGANIZACION-Y-ARQUITECTURA-DE-DATOS---ACTIVIDAD-MINIPROYECTO/commit/8e6ee62)
+- [x] **Avance 4:** reporte con el análisis de localidad de memoria [Commit](https://github.com/Marcuscode-pro/ORGANIZACION-Y-ARQUITECTURA-DE-DATOS---ACTIVIDAD-MINIPROYECTO/commit/223cf5a)
 
-1. Citas APA - Normas APA. (s.f.). *Citas APA - Normas APA*. https://normas-apa.org/citas/
+## Tecnologías
 
-2. CiteMaker. (s.f.). *CiteMaker Cite Web | APA 7th Edn.*. https://chromewebstore.google.com/detail/citemaker-citeweb-apa-7th/naankklphfojljboaokgfbheobbgenka
+![MIPS Assembly](https://img.shields.io/badge/MIPS_Assembly-6E4C13?style=for-the-badge) ![mipsy web](https://img.shields.io/badge/mipsy_web-5A5A5A?style=for-the-badge)
 
-3. Harris, D. M., & Harris, S. L. (2013). Digital design and computer architecture (2nd ed.). Morgan Kaufmann.
-   
-4. Missouri State University. (s. f.). MARS (MIPS Assembler and Runtime Simulator). https://computerscience.missouristate.edu/mars-mips-simulator.htm
-   
-5. Patterson, D. A., & Hennessy, J. L. (2021). Computer organization and design MIPS edition: The hardware/software interface (6th ed.). Morgan Kaufmann.
+`MIPS Assembly` | `mipsy web`
+
+## Ejecución
+
+```bash
+# Instrucciones paso a paso
+git clone https://github.com/Marcuscode-pro/ORGANIZACION-Y-ARQUITECTURA-DE-DATOS---ACTIVIDAD-MINIPROYECTO.git
+cd ORGANIZACION-Y-ARQUITECTURA-DE-DATOS---ACTIVIDAD-MINIPROYECTO
+# 1. Abrir https://cgi.cse.unsw.edu.au/~cs1521/mipsy/
+# 2. Cargar proyecto03.s con el botón Load
+# 3. Pulsar Run y revisar el registro $t1 y la dirección 0x10010030
+```
+
+## Métricas de Progreso
+
+| Indicador | Valor |
+|---|---|
+| Commits totales | 16 |
+| Issues/PRs fusionados | 1/1 |
+| Cobertura de pruebas | No aplica (sin pruebas automatizadas) |
+| Última actualización | 2026-12-14 |
+
+## Reflexión y Aprendizajes
+
+- **Habilidades desarrolladas:** Programar a bajo nivel con registros, memoria y saltos condicionales.
+- **Qué funcionó bien:** Revisar los registros y la memoria en el simulador permitió comprobar cada resultado.
+- **Qué se podría mejorar:** Subir el archivo `proyecto03.s` al repositorio, porque ahora solo está el reporte en PDF.
+- **Conceptos clave aplicados de la materia:** Arquitectura MIPS, registros, direccionamiento de memoria y localidad de memoria.
