@@ -45,7 +45,7 @@ cd ORGANIZACION-Y-ARQUITECTURA-DE-DATOS---ACTIVIDAD-MINIPROYECTO
 
 | Indicador | Valor |
 |---|---|
-| Commits totales | 16 |
+| Commits totales | 17 |
 | Issues/PRs fusionados | 1/1 |
 | Cobertura de pruebas | No aplica (sin pruebas automatizadas) |
 | Última actualización | 2026-12-14 |
